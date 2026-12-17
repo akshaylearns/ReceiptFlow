@@ -6,6 +6,28 @@
 
 The hosted deployment is private. You can run either edition on your computer without an account or an API key.
 
+## Screenshots
+
+The screenshots use fictional transactions from the demo workspace.
+
+### Dashboard
+
+See verified spending over time, category totals, and which recent documents still need review.
+
+![ReceiptFlow dashboard with spending charts and recent documents with review statuses](docs/screenshots/overview.jpg)
+
+### Invoice review
+
+Compare the original invoice with the fields and line items extracted by OCR. Edit the details before verifying the document.
+
+![Sample invoice beside editable vendor, date, category, and line-item fields](docs/screenshots/invoice-review.jpg)
+
+### Reports
+
+After the sample invoice is verified, the expense count rises from 31 to 32. Reports break down spending by vendor and can be exported as CSV.
+
+![Reports showing 32 verified expenses, spending by vendor, and the Export CSV button](docs/screenshots/reports.jpg)
+
 ## Try it in a minute
 
 1. [Start the app](#run-locally) and open the [local dashboard](http://127.0.0.1:8000). **Demo workspace** starts with 65 fictional transactions. **My workspace** starts empty.
