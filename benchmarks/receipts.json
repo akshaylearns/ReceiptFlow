@@ -1,0 +1,82 @@
+[
+  {
+    "input": "Paper Trail Stationery\nInvoice # PT-2048\nDate:16Dec2026\nPrinter paper 600.00\nNotebooks 300.00\nInk cartridge 500.00\nSubtotal 1400.00\nTax 252.00\nTotal INR 1652.00",
+    "vendor": "Paper Trail Stationery",
+    "number": "PT-2048",
+    "date_issued": "2026-12-16",
+    "total": "1652.00",
+    "kind": "Invoice"
+  },
+  {
+    "input": "Coastal Cafe\nReceipt No: R-812\n17/06/2026\nFilter Coffee 45.00\nTotal Rs. 45.00",
+    "vendor": "Coastal Cafe",
+    "number": "R-812",
+    "date_issued": "2026-06-17",
+    "total": "45.00",
+    "kind": "Receipt"
+  },
+  {
+    "input": "Purchase Order # SO-200\nSupplier: Cedar Interiors\nDate: 14-11-2026\nOffice Chair 12,450.00\nGrand Total INR 12,450.00",
+    "vendor": "Cedar Interiors",
+    "number": "SO-200",
+    "date_issued": "2026-11-14",
+    "total": "12450.00",
+    "kind": "Purchase order"
+  },
+  {
+    "input": "East Rail\nReceipt: T9\n2026.03.04\nTrain fare 135.75\nTotal $135.75",
+    "vendor": "East Rail",
+    "number": "T9",
+    "date_issued": "2026-03-04",
+    "total": "135.75",
+    "kind": "Receipt"
+  },
+  {
+    "input": "TAX INVOICE\nSeller: Maple Web Services\nInvoice No. WS/42\nDue date: 01/02/2026\nDate: 03/01/2026\nAnnual hosting 100.00\nVAT 20.00\nAmount due GBP 120.00",
+    "vendor": "Maple Web Services",
+    "number": "WS/42",
+    "date_issued": "2026-01-03",
+    "total": "120.00",
+    "kind": "Invoice"
+  },
+  {
+    "input": "Pine Cab\nReceipt # 5041\nOct 21, 2026\nRide 230.00\nDiscount 30.00\nTotal Paid 200.00",
+    "vendor": "Pine Cab",
+    "number": "5041",
+    "date_issued": "2026-10-21",
+    "total": "200.00",
+    "kind": "Receipt"
+  },
+  {
+    "input": "Urban Market\nBill No: K-16\nDate: 5 Apr 2026\nGroceries 1,100.45\nCGST 15.00\nSGST 15.00\nNet Payable 1,130.45",
+    "vendor": "Urban Market",
+    "number": "K-16",
+    "date_issued": "2026-04-05",
+    "total": "1130.45",
+    "kind": "Receipt"
+  },
+  {
+    "input": "Northwind Software\nInvoice # 783-1\n12/08/26\nLicence 250.00\nGrand Total EUR 250.00",
+    "vendor": "Northwind Software",
+    "number": "783-1",
+    "date_issued": "2026-08-12",
+    "total": "250.00",
+    "kind": "Invoice"
+  },
+  {
+    "input": "Blue Sky Hotel\nReceipt # HT-01\nDate: 22 December 2026\nRoom 2400.00\nTotal 2400.00",
+    "vendor": "Blue Sky Hotel",
+    "number": "HT-01",
+    "date_issued": "2026-12-22",
+    "total": "2400.00",
+    "kind": "Receipt"
+  },
+  {
+    "input": "Harbor Print Shop\nInvoice Number: PR-400\nDate: 2026-10-02\nPrinting 600.00\nBalance Due 600.00",
+    "vendor": "Harbor Print Shop",
+    "number": "PR-400",
+    "date_issued": "2026-10-02",
+    "total": "600.00",
+    "kind": "Invoice"
+  }
+]

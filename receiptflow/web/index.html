@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#2255e9" />
+    <title>ReceiptFlow · Expense workspace</title>
+    <link rel="icon" href="./static/mark.svg" />
+    <link rel="preload" href="./static/inter.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="./static/style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="wrap top">
+        <a href="#overview" class="brand"
+          ><img src="./static/mark.svg" alt="" width="34" height="34" />ReceiptFlow</a
+        >
+        <nav aria-label="Main">
+          <a href="#overview" data-icon="grid">Overview</a
+          ><a href="#documents" data-icon="files">Documents</a
+          ><a href="#reports" data-icon="chart">Reports</a>
+        </nav>
+        <div class="account">
+          <button
+            type="button"
+            class="icon"
+            id="help"
+            aria-label="Help"
+            title="How ReceiptFlow works"
+            data-icon="help"
+          ></button>
+          <div class="divider"></div>
+          <button type="button" id="workspace" aria-haspopup="true" aria-expanded="false"></button>
+          <div id="spaces" class="pop" hidden></div>
+        </div>
+      </div>
+    </header>
+    <main class="wrap" id="main" aria-live="polite">
+      <div class="empty">Opening your workspace…</div>
+    </main>
+    <dialog id="dialog" aria-labelledby="dialogTitle"></dialog>
+    <div id="toast" role="status" hidden></div>
+    <noscript>Enable JavaScript to open ReceiptFlow.</noscript>
+    <script type="module" src="./static/app.js"></script>
+  </body>
+</html>

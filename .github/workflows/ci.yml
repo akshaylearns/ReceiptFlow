@@ -1,0 +1,69 @@
+name: ReceiptFlow checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: receiptflow
+          POSTGRES_PASSWORD: postgres_ci_only
+          POSTGRES_DB: receiptflow_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U receiptflow -d receiptflow_test"
+          --health-interval 5s --health-timeout 5s --health-retries 12
+    env:
+      RECEIPTFLOW_TEST_POSTGRES: postgresql+psycopg://receiptflow:postgres_ci_only@127.0.0.1:5432/receiptflow_test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: python -m pip install -r requirements-dev.txt
+      - run: python -m pip check
+      - run: python -m ruff check receiptflow tests scripts
+      - run: python -m ruff format --check receiptflow tests scripts
+      - run: python -m pytest -q
+      - run: python -m scripts.evaluate
+      - name: Build the browser edition and verify asset hashes
+        run: python -m scripts.build_site
+      - name: Check browser modules and labelled fields
+        run: |
+          for module in receiptflow/web/*.js browser/*.js; do node --check "$module"; done
+          node --test tests/browser.test.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: receiptflow-static
+          path: dist/
+          retention-days: 7
+
+  containers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    env:
+      POSTGRES_PASSWORD: compose_ci_only
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose config --quiet
+      - run: docker compose up --build --wait --wait-timeout 180
+      - run: curl --fail --silent --show-error http://127.0.0.1:8000/api/health
+      - if: failure()
+        run: docker compose logs
+      - if: always()
+        run: docker compose down

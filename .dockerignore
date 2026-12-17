@@ -1,0 +1,6 @@
+*
+!requirements.txt
+!receiptflow/
+!receiptflow/**
+**/__pycache__/
+**/*.pyc
