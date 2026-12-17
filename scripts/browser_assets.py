@@ -26,6 +26,7 @@ def load(pair):
     name, url = pair
     dest = ASSETS / name
     if not dest.exists():
+        ASSETS.mkdir(parents=True, exist_ok=True)
         with urlopen("https://cdn.jsdelivr.net/npm/" + url, timeout=90) as response:
             data = response.read()
         dest.write_bytes(data)
@@ -34,7 +35,6 @@ def load(pair):
 
 
 if __name__ == "__main__":
-    ASSETS.mkdir(exist_ok=True)
     with ThreadPoolExecutor(max_workers=5) as pool:
         hashes = dict(pool.map(load, URLS.items()))
     if not LOCK.exists():
